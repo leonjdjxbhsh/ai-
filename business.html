@@ -1,0 +1,144 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我能怎么和你一起做 | AI副业实验室</title>
+    <meta name="description" content="短期是帮你跑出结果，长期是筛选和沉淀愿意执行的人，一起慢慢做出闭环 AI 社群。">
+    <meta name="theme-color" content="#0b0f1a">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#0b0f1a',
+                        cardBg: 'rgba(30, 41, 59, 0.6)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #0b0f1a; font-family: 'Inter', sans-serif; color: #f1f5f9; }
+        .fixed-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+            background: url('images/bg-pattern.svg') no-repeat center center; background-size: cover; opacity: 0.2;
+        }
+        .modal {
+            display: none; position: fixed; z-index: 100; left: 0; top: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.85); backdrop-filter: blur(8px);
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col items-center relative">
+
+    <div class="fixed-bg"></div>
+
+    <div class="w-full max-w-4xl px-6 py-12 relative z-10">
+        <a href="index.html" class="inline-flex items-center gap-2 text-slate-400 hover:text-white transition-colors mb-10 group text-sm font-medium">
+            <svg class="w-4 h-4 transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+            返回首页
+        </a>
+
+        <div class="mb-12">
+            <h1 class="text-4xl font-extrabold text-white mb-3 tracking-tight">我能怎么和你一起做 <span class="text-purple-500">.</span></h1>
+            <p class="text-slate-400 text-lg">短期我会帮你跑出结果，长期我想筛选出愿意执行的人，一起沉淀成真正有协作能力的 AI 社群。</p>
+        </div>
+
+        <div class="mb-12 rounded-[2rem] border border-white/5 bg-slate-900/40 backdrop-blur-md p-8">
+            <h2 class="text-2xl font-bold text-white mb-4">我更想聚集这三类人</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                <div class="rounded-2xl border border-white/5 bg-white/5 p-5 text-slate-300">看了很多副业项目，却总是不知道该先做哪一个的人。</div>
+                <div class="rounded-2xl border border-white/5 bg-white/5 p-5 text-slate-300">已经有一个想法，但卡在定价、交付、回款和第一步的人。</div>
+                <div class="rounded-2xl border border-white/5 bg-white/5 p-5 text-slate-300">想做个人 IP、资料产品、轻服务，也愿意长期复盘、共建和分享的人。</div>
+            </div>
+        </div>
+
+        <div class="mb-12">
+            <h2 class="text-sm font-bold text-slate-500 uppercase tracking-widest mb-4">现在的合作方式</h2>
+            <div class="space-y-6">
+                <div class="bg-slate-900/50 backdrop-blur-md border border-white/5 rounded-3xl p-8 hover:border-purple-500/30 transition-all">
+                    <div class="inline-block px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-bold rounded-full mb-3">01. 副业方向诊断</div>
+                    <h3 class="text-2xl font-bold text-white mb-3">从一堆机会里，筛出你真正该做的那一条</h3>
+                    <p class="text-slate-400 leading-relaxed">我们会一起看你的时间、能力、资源、抗风险水平和短期目标，筛掉那些不适合你的高噪音项目。先把方向选对，比盲冲更重要。</p>
+                </div>
+
+                <div class="bg-slate-900/50 backdrop-blur-md border border-white/5 rounded-3xl p-8 hover:border-blue-500/30 transition-all">
+                    <div class="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-bold rounded-full mb-3">02. 小项目落地陪跑</div>
+                    <h3 class="text-2xl font-bold text-white mb-3">把选题、定价、交付和回款路径一起跑通</h3>
+                    <p class="text-slate-400 leading-relaxed">适合已经有副业方向，但总卡在“想法很多、迟迟做不出来”的人。目标不是做一个完美项目，而是尽快拿到第一轮反馈和第一笔收入。</p>
+                </div>
+
+                <div class="bg-slate-900/50 backdrop-blur-md border border-white/5 rounded-3xl p-8 hover:border-emerald-500/30 transition-all">
+                    <div class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-bold rounded-full mb-3">03. 内容与页面搭建</div>
+                    <h3 class="text-2xl font-bold text-white mb-3">让别人先认识你，再信任你，最后愿意付费</h3>
+                    <p class="text-slate-400 leading-relaxed">适合要做个人网站、个人介绍页、资料产品页或轻咨询转化页的人。把你的故事、产品、信任和行动入口接成一条线，不再只会输出、不会成交。</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <div class="rounded-[2rem] border border-white/5 bg-slate-900/40 p-6">
+                <div class="text-sm font-bold text-purple-300 mb-3">适合的合作方式</div>
+                <p class="text-slate-400 text-sm leading-relaxed">单次深聊、短期陪跑、页面搭建梳理、项目方向共创，都可以按实际情况来。</p>
+            </div>
+            <div class="rounded-[2rem] border border-white/5 bg-slate-900/40 p-6">
+                <div class="text-sm font-bold text-blue-300 mb-3">我不做什么</div>
+                <p class="text-slate-400 text-sm leading-relaxed">我不卖暴富神话，不做夸张承诺，也不会让你靠运气去赌一个不可控的大机会。</p>
+            </div>
+            <div class="rounded-[2rem] border border-white/5 bg-slate-900/40 p-6">
+                <div class="text-sm font-bold text-emerald-300 mb-3">长期筛选标准</div>
+                <p class="text-slate-400 text-sm leading-relaxed">你不需要很强，但要愿意执行。比起问很多，更重要的是肯动手、肯验证、肯复盘，因为未来的闭环社群只会留下这样的人。</p>
+            </div>
+        </div>
+
+        <div class="mb-12">
+            <h2 class="text-sm font-bold text-slate-500 uppercase tracking-widest mb-4">预约方式</h2>
+            <button onclick="showWX()" type="button" aria-haspopup="dialog" aria-controls="wxModal" class="w-full text-left bg-gradient-to-r from-slate-900 to-slate-800 border border-purple-500/20 rounded-3xl p-8 hover:scale-[1.01] transition-all group">
+                <div class="md:flex justify-between items-center gap-6">
+                    <div>
+                        <div class="inline-block px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-bold rounded-full mb-3">先沟通，再决定是否合作</div>
+                        <h3 class="text-2xl font-bold text-white mb-2">直接联系我，说清楚你现在的处境和目标</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed max-w-xl">比如你现在负债、想做副业、已经有方向但不知道怎么卖、想把个人网站和内容入口做出来，都可以直接说。我更喜欢说人话，不喜欢套模板。</p>
+                    </div>
+                    <div class="mt-6 md:mt-0 text-purple-300 text-sm font-bold">点击查看联系方式</div>
+                </div>
+            </button>
+        </div>
+
+        <div class="text-center">
+            <p class="text-slate-500 text-sm mb-6">先把一件小事做成，比研究十件大事更重要。</p>
+            <a href="connect.html" class="inline-flex items-center gap-3 bg-white text-slate-950 px-8 py-4 rounded-full font-bold hover:bg-slate-100 transition-all hover:scale-105 active:scale-95">
+                去联系页
+            </a>
+        </div>
+    </div>
+
+    <div id="wxModal" class="modal" onclick="hideWX()" role="dialog" aria-modal="true" aria-labelledby="wxModalTitle">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-[#1e293b] p-8 rounded-[2rem] max-w-sm w-full text-center border border-white/10 shadow-2xl relative" onclick="event.stopPropagation()">
+                <button onclick="hideWX()" type="button" aria-label="关闭咨询弹窗" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:bg-white/10 hover:text-white transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+                <h3 id="wxModalTitle" class="font-bold text-2xl text-white mb-3">联系我</h3>
+                <p class="text-slate-400 text-sm mb-6">直接加我微信，备注你的方向和现状，我会按优先级回复。</p>
+                <div class="bg-white p-2 rounded-xl mb-6">
+                    <img src="images/contact-card.svg" alt="联系方式占位图" class="w-full rounded-lg" loading="lazy" decoding="async">
+                </div>
+                <div class="bg-slate-900/50 p-3 rounded-xl border border-white/5 flex items-center justify-between">
+                    <span class="text-slate-400 text-sm pl-2">联系方式:</span>
+                    <span class="text-white font-mono font-bold select-all">19857313289</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showWX() { document.getElementById('wxModal').style.display = "block"; document.body.style.overflow = "hidden"; }
+        function hideWX() { document.getElementById('wxModal').style.display = "none"; document.body.style.overflow = "auto"; }
+        document.addEventListener('keydown', function(event) { if (event.key === "Escape") hideWX(); });
+    </script>
+</body>
+</html>

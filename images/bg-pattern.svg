@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" role="img" aria-labelledby="title desc">
+  <title id="title">Futuristic Background</title>
+  <desc id="desc">Dark futuristic background with perspective grid, neon glows, and interface panels.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#030712"/>
+      <stop offset="45%" stop-color="#07111f"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <radialGradient id="glowCyan" cx="24%" cy="18%" r="44%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity=".34"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowBlue" cx="78%" cy="70%" r="38%">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity=".22"/>
+      <stop offset="100%" stop-color="#2563eb" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowGreen" cx="62%" cy="28%" r="24%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity=".16"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="horizon" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity=".16"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="smallGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#7dd3fc" stroke-opacity=".06" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="1200" fill="url(#bg)"/>
+  <rect width="1600" height="1200" fill="url(#smallGrid)"/>
+  <rect width="1600" height="1200" fill="url(#glowCyan)"/>
+  <rect width="1600" height="1200" fill="url(#glowBlue)"/>
+  <rect width="1600" height="1200" fill="url(#glowGreen)"/>
+
+  <g opacity=".34">
+    <path d="M120 1020H1480" stroke="#38bdf8" stroke-opacity=".2" stroke-width="3"/>
+    <path d="M800 610L120 1020" stroke="#38bdf8" stroke-opacity=".12" stroke-width="2"/>
+    <path d="M800 610L310 1020" stroke="#38bdf8" stroke-opacity=".12" stroke-width="2"/>
+    <path d="M800 610L500 1020" stroke="#38bdf8" stroke-opacity=".12" stroke-width="2"/>
+    <path d="M800 610L690 1020" stroke="#38bdf8" stroke-opacity=".12" stroke-width="2"/>
+    <path d="M800 610L910 1020" stroke="#38bdf8" stroke-opacity=".12" stroke-width="2"/>
+    <path d="M800 610L1100 1020" stroke="#38bdf8" stroke-opacity=".12" stroke-width="2"/>
+    <path d="M800 610L1290 1020" stroke="#38bdf8" stroke-opacity=".12" stroke-width="2"/>
+    <path d="M800 610L1480 1020" stroke="#38bdf8" stroke-opacity=".12" stroke-width="2"/>
+    <path d="M220 950H1380" stroke="#38bdf8" stroke-opacity=".1" stroke-width="2"/>
+    <path d="M330 880H1270" stroke="#38bdf8" stroke-opacity=".1" stroke-width="2"/>
+    <path d="M430 820H1170" stroke="#38bdf8" stroke-opacity=".1" stroke-width="2"/>
+    <path d="M520 770H1080" stroke="#38bdf8" stroke-opacity=".1" stroke-width="2"/>
+    <path d="M605 730H995" stroke="#38bdf8" stroke-opacity=".1" stroke-width="2"/>
+  </g>
+
+  <g opacity=".55">
+    <path d="M0 930C180 880 300 914 460 854C610 798 710 672 882 654C1052 636 1166 708 1322 664C1438 632 1530 564 1600 520" fill="none" stroke="#22d3ee" stroke-width="4"/>
+    <path d="M0 982C186 938 324 970 488 930C642 892 746 794 920 790C1074 786 1180 854 1310 836C1434 820 1512 772 1600 726" fill="none" stroke="#10b981" stroke-width="2"/>
+  </g>
+
+  <g opacity=".64">
+    <circle cx="460" cy="854" r="7" fill="#67e8f9"/>
+    <circle cx="882" cy="654" r="7" fill="#67e8f9"/>
+    <circle cx="1322" cy="664" r="7" fill="#67e8f9"/>
+  </g>
+
+  <g transform="translate(1090 168)">
+    <rect x="0" y="0" width="270" height="184" rx="28" fill="#07111f" stroke="#38bdf8" stroke-opacity=".26"/>
+    <rect x="30" y="28" width="96" height="12" rx="6" fill="#22d3ee" fill-opacity=".86"/>
+    <rect x="30" y="66" width="178" height="10" rx="5" fill="#dbeafe" fill-opacity=".2"/>
+    <rect x="30" y="96" width="134" height="10" rx="5" fill="#dbeafe" fill-opacity=".2"/>
+    <rect x="30" y="126" width="104" height="10" rx="5" fill="#dbeafe" fill-opacity=".2"/>
+    <circle cx="214" cy="102" r="42" fill="#03131c" stroke="#10b981" stroke-opacity=".36"/>
+    <path d="M192 110l18-18 14 14 28-34" fill="none" stroke="#10b981" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <g transform="translate(126 144)" opacity=".34">
+    <rect x="0" y="0" width="210" height="130" rx="24" fill="#07111f" stroke="#22d3ee" stroke-opacity=".18"/>
+    <path d="M32 90l30-30 24 16 36-38 32 24 22-14" fill="none" stroke="#38bdf8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="32" y="30" width="74" height="10" rx="5" fill="#22d3ee" fill-opacity=".7"/>
+  </g>
+
+  <rect x="0" y="0" width="1600" height="1200" fill="url(#horizon)"/>
+</svg>

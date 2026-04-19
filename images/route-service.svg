@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">AI Service Route</title>
+  <desc id="desc">Futuristic service workflow with laptop terminal and AI assistant.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#041416"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <circle cx="1006" cy="148" r="118" fill="#10b981" opacity=".09"/>
+
+  <g transform="translate(116 170)">
+    <rect x="0" y="0" width="566" height="320" rx="30" fill="#07111f" stroke="#10b981" stroke-opacity=".18" stroke-width="4"/>
+    <rect x="28" y="28" width="510" height="236" rx="18" fill="#111827"/>
+    <rect x="70" y="70" width="150" height="12" rx="6" fill="#10b981" fill-opacity=".8"/>
+    <rect x="70" y="108" width="242" height="12" rx="6" fill="#dbeafe" fill-opacity=".18"/>
+    <rect x="70" y="146" width="186" height="12" rx="6" fill="#dbeafe" fill-opacity=".18"/>
+    <path d="M70 210h214" stroke="#10b981" stroke-opacity=".32" stroke-width="10" stroke-linecap="round"/>
+    <path d="M70 244h154" stroke="#38bdf8" stroke-opacity=".28" stroke-width="10" stroke-linecap="round"/>
+
+    <rect x="350" y="58" width="144" height="146" rx="24" fill="#052522" stroke="#10b981" stroke-opacity=".26"/>
+    <circle cx="422" cy="112" r="30" fill="#10b981"/>
+    <circle cx="406" cy="104" r="4" fill="#ecfdf5"/>
+    <circle cx="438" cy="104" r="4" fill="#ecfdf5"/>
+    <rect x="390" y="154" width="64" height="12" rx="6" fill="#d1fae5" opacity=".78"/>
+
+    <rect x="184" y="322" width="214" height="38" rx="19" fill="#172334"/>
+    <rect x="98" y="340" width="386" height="18" rx="9" fill="#334155"/>
+  </g>
+
+  <g transform="translate(788 178)">
+    <rect x="0" y="0" width="266" height="118" rx="28" fill="#07111f" stroke="#38bdf8" stroke-opacity=".18"/>
+    <path d="M58 60h146" stroke="#dbeafe" stroke-opacity=".24" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="34" cy="60" r="18" fill="#38bdf8"/>
+    <path d="M58 300h-120" stroke="#94a3b8" stroke-opacity=".28" stroke-width="10" stroke-linecap="round"/>
+    <path d="M58 300l-24-24M58 300l-24 24" stroke="#94a3b8" stroke-opacity=".28" stroke-width="10" stroke-linecap="round"/>
+  </g>
+
+  <g transform="translate(824 408)">
+    <circle cx="0" cy="0" r="78" fill="#07111f" stroke="#10b981" stroke-opacity=".26"/>
+    <circle cx="-22" cy="-12" r="16" fill="#10b981"/>
+    <circle cx="22" cy="-12" r="16" fill="#10b981"/>
+    <rect x="-36" y="30" width="72" height="14" rx="7" fill="#d1fae5" opacity=".78"/>
+  </g>
+</svg>

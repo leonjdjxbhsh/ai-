@@ -1,0 +1,144 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的故事 | AI副业实验室</title>
+    <meta name="description" content="从小镇做题家、摆摊倒货、炒币暴起暴落，到创业受挫与负债重建。这是一个普通人重新研究现金流与副业路径的故事。">
+    <meta name="theme-color" content="#0b0f1a">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#0b0f1a',
+                        cardBg: 'rgba(30, 41, 59, 0.6)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #0b0f1a; font-family: 'Inter', sans-serif; color: #f1f5f9; }
+        .fixed-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+            background: url('images/bg-pattern.svg') no-repeat center center; background-size: cover; opacity: 0.15;
+        }
+        .timeline-line {
+            position: absolute; left: 24px; top: 20px; bottom: 0; width: 2px;
+            background: linear-gradient(to bottom, #f59e0b, #3b82f6, #8b5cf6, #ef4444, #10b981);
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen relative flex flex-col items-center pb-20">
+
+    <div class="fixed-bg"></div>
+
+    <div class="w-full max-w-3xl px-6 py-16 relative z-10">
+        <a href="index.html" class="inline-flex items-center gap-2 text-slate-500 hover:text-white transition-colors mb-12 group text-sm font-medium">
+            <svg class="w-4 h-4 transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+            返回首页
+        </a>
+
+        <div class="mb-16">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-6 tracking-tight">一个普通人，为什么开始死磕现金流 <span class="text-amber-500">.</span></h1>
+            <p class="text-slate-400 text-lg leading-relaxed border-l-4 border-amber-500/30 pl-6 italic">
+                “我不再相信一夜暴富。我现在只相信一件事：先让自己活下来，再一点点把命运赢回来。”
+            </p>
+        </div>
+
+        <div class="relative pl-14">
+            <div class="timeline-line"></div>
+
+            <div class="relative mb-20 group">
+                <div class="absolute -left-[43px] top-1 w-10 h-10 rounded-full bg-amber-500/10 border-2 border-amber-500 flex items-center justify-center text-amber-500 bg-darkBg z-10">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-2">阶段一：小镇做题家的起点</h3>
+                <div class="text-amber-500 text-xs font-bold uppercase tracking-widest mb-4">Origin</div>
+                <div class="bg-slate-900/40 backdrop-blur-md border border-white/5 rounded-3xl p-8 hover:border-amber-500/30 transition-all">
+                    <p class="text-slate-300 leading-relaxed">
+                        我出身普通，走的是典型的小镇做题家路线。小时候一直相信，只要比别人更努力、成绩更好，人生就会自然变顺。
+                        后来才发现，学校擅长奖励标准答案，但社会更看重判断、交易、表达和资源整合。
+                    </p>
+                </div>
+            </div>
+
+            <div class="relative mb-20 group">
+                <div class="absolute -left-[43px] top-1 w-10 h-10 rounded-full bg-blue-500/10 border-2 border-blue-500 flex items-center justify-center text-blue-500 bg-darkBg z-10">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h5M6 19h12a2 2 0 002-2V7a2 2 0 00-2-2H6a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-2">阶段二：摆摊和倒货，让我第一次理解现金流</h3>
+                <div class="text-blue-500 text-xs font-bold uppercase tracking-widest mb-4">Trade</div>
+                <div class="bg-slate-900/40 backdrop-blur-md border border-white/5 rounded-3xl p-8 hover:border-blue-500/30 transition-all">
+                    <p class="text-slate-300 leading-relaxed">
+                        我摆过地摊，也当过二道贩子。那段经历让我第一次真正理解，什么叫市场，什么叫回款，什么叫你做的事到底有没有人愿意付钱。
+                        也就是从那时起，我开始明白，比“面子”更重要的是现金流，比“厉害”更重要的是成交。
+                    </p>
+                </div>
+            </div>
+
+            <div class="relative mb-20 group">
+                <div class="absolute -left-[43px] top-1 w-10 h-10 rounded-full bg-violet-500/10 border-2 border-violet-500 flex items-center justify-center text-violet-500 bg-darkBg z-10">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path></svg>
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-2">阶段三：靠炒币发过小财，也很快全部败光</h3>
+                <div class="text-violet-400 text-xs font-bold uppercase tracking-widest mb-4">Cycle</div>
+                <div class="bg-slate-900/40 backdrop-blur-md border border-white/5 rounded-3xl p-8 hover:border-violet-500/30 transition-all">
+                    <p class="text-slate-300 leading-relaxed">
+                        币圈给过我一次“突然有钱”的错觉，也很快让我见识到什么叫周期、贪婪和失控。
+                        那段时间让我彻底明白，快钱可以来得很猛，也可以走得很快。没有方法、没有纪律、没有可复用的结构，再漂亮的赚钱经历也只是运气。
+                    </p>
+                </div>
+            </div>
+
+            <div class="relative mb-20 group">
+                <div class="absolute -left-[43px] top-1 w-10 h-10 rounded-full bg-red-500/10 border-2 border-red-500 flex items-center justify-center text-red-500 bg-darkBg z-10">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M5.07 19h13.86c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z"></path></svg>
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-2">阶段四：创业和投资受挫，让我背上负债</h3>
+                <div class="text-red-500 text-xs font-bold uppercase tracking-widest mb-4">Crash</div>
+                <div class="bg-slate-900/40 backdrop-blur-md border border-white/5 rounded-3xl p-8 hover:border-red-500/30 transition-all">
+                    <p class="text-slate-300 leading-relaxed">
+                        后来在创业和投资上，我被人背叛过，也因为判断和信任的问题吃过很大的亏，最后负债累累。
+                        这件事把我从“我要证明自己”彻底打回到“我得先活下来”。我开始重新审视合作、人性、风控，以及一件事到底能不能稳定带来现金流。
+                    </p>
+                </div>
+            </div>
+
+            <div class="relative group">
+                <div class="absolute -left-[43px] top-1 w-10 h-10 rounded-full bg-emerald-500/10 border-2 border-emerald-500 flex items-center justify-center text-emerald-500 bg-darkBg z-10">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-2">阶段五：重新出发，只做可复制、能回款的小项目</h3>
+                <div class="text-emerald-500 text-xs font-bold uppercase tracking-widest mb-4">Rebuild</div>
+                <div class="bg-slate-900/40 backdrop-blur-md border border-white/5 rounded-3xl p-8 hover:border-emerald-500/30 transition-all">
+                    <p class="text-slate-300 leading-relaxed">
+                        我现在做的事很简单：研究普通人如何通过互联网副业、小项目、轻服务、资料产品和 AI 工具，先做出基本现金流。
+                        我给自己的目标也很直接，在 26 岁之前攒够第一个 100 万，然后把这条路尽量沉淀成别人也能照着走的版本。
+                    </p>
+                    <div class="mt-6 flex gap-3 text-xs font-bold uppercase tracking-widest text-emerald-500/80">
+                        <span class="bg-emerald-500/10 px-2 py-1 rounded">#现金流优先</span>
+                        <span class="bg-emerald-500/10 px-2 py-1 rounded">#普通人路径</span>
+                        <span class="bg-emerald-500/10 px-2 py-1 rounded">#持续公开</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-24 text-center">
+            <p class="text-slate-500 italic mb-8">“我分享这些，不是为了讲传奇，是为了让另一个普通人少走一点弯路。”</p>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <a href="project-x.html" class="inline-flex items-center gap-3 bg-white text-darkBg px-8 py-4 rounded-full font-bold hover:bg-slate-200 transition-all hover:scale-105 active:scale-95 shadow-xl shadow-white/10">
+                    看我在跑的副业路线
+                </a>
+                <a href="connect.html" class="inline-flex items-center gap-3 border border-white/10 bg-white/5 text-white px-8 py-4 rounded-full font-bold hover:bg-white/10 transition-all hover:scale-105 active:scale-95">
+                    去联系我
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-labelledby="title desc">
+  <title id="title">Founder Avatar</title>
+  <desc id="desc">Futuristic founder badge with portrait silhouette and neon interface halo.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#040816"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity=".34"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="640" height="640" rx="56" fill="url(#bg)"/>
+  <rect width="640" height="640" rx="56" fill="url(#halo)"/>
+
+  <g opacity=".18">
+    <circle cx="320" cy="280" r="180" fill="none" stroke="#38bdf8" stroke-width="3"/>
+    <circle cx="320" cy="280" r="144" fill="none" stroke="#38bdf8" stroke-opacity=".6" stroke-dasharray="8 10" stroke-width="2"/>
+    <path d="M100 454C176 404 220 420 278 368C330 322 360 260 444 252C490 248 530 262 572 236" fill="none" stroke="#10b981" stroke-width="3"/>
+  </g>
+
+  <g transform="translate(122 118)">
+    <circle cx="198" cy="138" r="110" fill="#101a2a" stroke="#60a5fa" stroke-opacity=".18" stroke-width="4"/>
+    <path d="M116 330c20-78 76-124 82-124h0c6 0 62 46 82 124" fill="#172334"/>
+    <path d="M102 342c34-92 92-142 96-142s62 50 96 142" fill="#243447"/>
+    <path d="M132 134c0-52 34-92 86-92 46 0 86 34 86 92 0 58-38 100-86 100-48 0-86-42-86-100z" fill="#394d63"/>
+    <path d="M154 122c12-48 48-80 98-80 28 0 56 10 74 26-14-34-48-58-98-58-66 0-116 46-120 114 14-8 28-12 46-12z" fill="#0c1421" opacity=".82"/>
+    <path d="M176 150c16 18 36 28 52 28 16 0 34-10 48-28" fill="none" stroke="#9fb6cc" stroke-width="8" stroke-linecap="round"/>
+  </g>
+
+  <g transform="translate(456 142)">
+    <circle cx="0" cy="0" r="44" fill="#05131d" stroke="#22d3ee" stroke-opacity=".28"/>
+    <path d="M-18 10l18-18 14 14 24-28" fill="none" stroke="#10b981" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

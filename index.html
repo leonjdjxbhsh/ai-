@@ -1,0 +1,585 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>普通人AI副业实验室 | 从利他内容到闭环社群</title>
+    <meta name="description" content="用真实有用的副业内容吸引同类，帮助普通人先跑出第一笔线上收入，再逐步沉淀成一个有筛选、有协作、有转化的闭环 AI 社群。">
+    <meta name="theme-color" content="#0b0f1a">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#0b0f1a',
+                        cardBg: 'rgba(30, 41, 59, 0.5)',
+                        accent: '#00ff41',
+                        blueAccent: '#3b82f6',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #0b0f1a; }
+        .fixed-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+            background: url('images/bg-pattern.svg') no-repeat center center;
+            background-size: cover; opacity: 0.25;
+        }
+        .modal {
+            display: none; position: fixed; z-index: 100;
+            left: 0; top: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.85); backdrop-filter: blur(8px);
+        }
+        .modal-content {
+            background-color: #1e293b; margin: 15% auto; padding: 25px;
+            border-radius: 24px; width: 320px; text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .module-card {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.9), rgba(2, 6, 23, 0.95));
+            box-shadow: 0 24px 70px rgba(14, 165, 233, 0.08);
+            transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+        }
+        .module-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+            background-size: 24px 24px;
+            mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 88%);
+            pointer-events: none;
+        }
+        .module-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 30px 90px rgba(56, 189, 248, 0.15);
+        }
+        .glass-panel {
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.76), rgba(2, 6, 23, 0.84));
+            backdrop-filter: blur(18px);
+        }
+    </style>
+</head>
+<body class="text-slate-100 antialiased selection:bg-blue-500/30">
+
+    <div class="fixed-bg"></div>
+
+    <nav class="fixed w-full bg-darkBg/60 backdrop-blur-xl z-40 border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <span class="text-xl font-bold tracking-tight">AI副业实验室<span class="text-blue-500">.</span></span>
+                <div class="hidden md:flex space-x-8 text-sm font-medium items-center">
+                    <a href="index.html" class="hover:text-blue-400 transition-colors">首页</a>
+                    <a href="#side-hustles" class="hover:text-blue-400 transition-colors">副业模块</a>
+                    <a href="connect.html" class="flex items-center gap-2 bg-blue-600 text-white px-5 py-2 rounded-full hover:bg-blue-500 transition-all shadow-lg shadow-blue-500/20">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+                        <span>联系我</span>
+                    </a>
+                </div>
+                <button id="mobileMenuButton" type="button" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-white/10 bg-white/5 text-white" aria-expanded="false" aria-controls="mobileMenu" aria-label="打开导航菜单">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"></path></svg>
+                </button>
+            </div>
+            <div id="mobileMenu" class="md:hidden hidden pb-4">
+                <div class="grid gap-2 rounded-2xl border border-white/5 bg-slate-950/70 p-3">
+                    <a href="index.html" class="px-4 py-3 rounded-xl hover:bg-white/5 transition-colors">首页</a>
+                    <a href="#side-hustles" class="px-4 py-3 rounded-xl hover:bg-white/5 transition-colors">副业模块</a>
+                    <a href="connect.html" class="px-4 py-3 rounded-xl bg-blue-600 text-white hover:bg-blue-500 transition-colors">联系我</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="pt-40 pb-20 px-4 text-center max-w-4xl mx-auto">
+        <div class="w-32 h-32 rounded-full overflow-hidden border-4 border-white/10 shadow-2xl mx-auto mb-10 group relative">
+            <img src="images/founder-hero.png" alt="站长主视觉头像" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" decoding="async">
+            <div class="absolute inset-0 bg-gradient-to-t from-darkBg/50 to-transparent"></div>
+        </div>
+        <h1 class="text-5xl md:text-6xl font-extrabold mb-5 tracking-tight text-white">普通人 AI 副业实验室</h1>
+        <p class="text-xl text-slate-400 font-medium mb-6">小镇做题家出身 | 摆过摊、倒过货、炒过币、负过债 | 现在想用利他内容聚集一群愿意靠 AI 改变收入的人</p>
+        <h2 class="text-2xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-500 to-amber-400 py-2">
+            先用真实有用的内容帮人跑出第一笔线上收入，再慢慢沉淀成自己的闭环 AI 社群
+        </h2>
+        <p class="mt-6 max-w-3xl mx-auto text-base md:text-lg text-slate-400 leading-relaxed">
+            我不是天赋型创业者，也不是什么成功学导师。我只是一个跌过、亏过、被人坑过后，仍然不想认输的普通人。
+            这个网站记录我如何靠内容、小项目、信息差和 AI 工具，一点点把现金流重新做起来。我的目标不是只做一个能赚钱的个人号，
+            而是先持续利他、积攒信任和同类，再把高执行力的人慢慢沉淀成一个真正有协作、有项目、有转化的闭环 AI 社群。
+        </p>
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3 text-sm">
+            <span class="px-4 py-2 rounded-full border border-blue-500/20 bg-blue-500/10 text-blue-300">利他增长</span>
+            <span class="px-4 py-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 text-emerald-300">AI 副业实操</span>
+            <span class="px-4 py-2 rounded-full border border-amber-500/20 bg-amber-500/10 text-amber-300">闭环社群</span>
+        </div>
+        <div class="mt-8 flex flex-wrap justify-center gap-4">
+            <a href="starter-kit.html" class="inline-flex items-center gap-3 rounded-full border border-sky-400/30 bg-sky-500/10 px-6 py-3 text-sm font-semibold text-sky-200 transition-all hover:bg-sky-500/20 hover:border-sky-300/50">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M9.78 18.65l-.4 3.96c.57 0 .81-.24 1.11-.54l2.66-2.54 5.52 4.04c1.01.56 1.73.27 1.99-.93l3.61-16.92.01-.01c.31-1.45-.52-2.02-1.51-1.65L1.56 12.13c-1.4.55-1.38 1.33-.24 1.68l5.43 1.69L19.37 7.6c.59-.36 1.13-.16.69.2"></path></svg>
+                <span>领取免费线索清单</span>
+            </a>
+            <a href="community.html" class="inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-white/10">
+                <span>了解闭环 AI 社群</span>
+            </a>
+        </div>
+    </section>
+
+    <section class="py-8 max-w-6xl mx-auto px-4">
+        <div class="rounded-[2rem] border border-white/5 bg-slate-900/40 backdrop-blur-md p-8 md:p-10">
+            <div class="md:flex md:items-start md:justify-between gap-8">
+                <div class="md:max-w-3xl">
+                    <p class="text-xs uppercase tracking-[0.3em] text-sky-300/80 font-bold mb-4">公开内容入口</p>
+                    <h2 class="text-2xl md:text-3xl font-bold text-white leading-tight">这是我为未来社群做的前站，先公开利他，再慢慢筛出真正的同行者</h2>
+                    <p class="mt-4 text-slate-400 leading-relaxed">
+                        我会持续公开副业思路、小项目拆解、AI 工具用法、踩坑复盘和低成本启动方法。
+                        先用公开内容帮助更多普通人，再从里面筛出愿意执行、愿意共建的人，这比一开始就硬拉群更健康。
+                    </p>
+                    <div class="mt-6 flex flex-wrap gap-3 text-sm">
+                        <span class="px-4 py-2 rounded-full bg-white/5 border border-white/5 text-slate-300">副业周记</span>
+                        <span class="px-4 py-2 rounded-full bg-white/5 border border-white/5 text-slate-300">AI 工具实操</span>
+                        <span class="px-4 py-2 rounded-full bg-white/5 border border-white/5 text-slate-300">真实复盘</span>
+                    </div>
+                </div>
+                <div class="mt-8 md:mt-0 md:w-[280px] shrink-0">
+                    <a href="starter-kit.html" class="block rounded-[1.75rem] border border-sky-400/20 bg-gradient-to-b from-sky-500/10 to-slate-950 p-5 hover:border-sky-300/40 transition-colors">
+                        <img src="images/weekly-log.svg" alt="公开内容封面图" class="w-full rounded-2xl border border-white/10 bg-white" loading="lazy" decoding="async">
+                        <div class="mt-4">
+                            <div class="text-white font-bold text-lg">4 个立刻可做清单</div>
+                            <div class="text-slate-400 text-sm mt-1">先领清单，再挑一个项目马上开干</div>
+                            <div class="mt-4 inline-flex items-center gap-2 text-sky-300 text-sm font-semibold">
+                                <span>先领免费线索</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"></path></svg>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-10 max-w-5xl mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <a href="story.html" class="block bg-slate-900/40 backdrop-blur-md p-8 rounded-3xl border border-white/5 hover:border-blue-500/50 hover:bg-slate-800/60 transition-all group">
+                <div class="flex items-center gap-5">
+                    <div class="p-4 bg-blue-500/10 text-blue-400 rounded-2xl group-hover:bg-blue-500 group-hover:text-white transition-all">
+                        <svg class="w-6 h-6 fill-none stroke-current" stroke-width="2" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-xl text-white">我的来路</h3>
+                        <p class="text-slate-400 text-sm mt-1">从摆摊到负债，再到重启</p>
+                    </div>
+                    <svg class="w-5 h-5 ml-auto text-slate-600 group-hover:text-blue-400 transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+                </div>
+            </a>
+
+            <a href="#side-hustles" class="block bg-slate-900/40 backdrop-blur-md p-8 rounded-3xl border border-white/5 hover:border-purple-500/50 hover:bg-slate-800/60 transition-all group">
+                <div class="flex items-center gap-5">
+                    <div class="p-4 bg-purple-500/10 text-purple-400 rounded-2xl group-hover:bg-purple-500 group-hover:text-white transition-all">
+                        <svg class="w-6 h-6 fill-none stroke-current" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-xl text-white">副业模块</h3>
+                        <p class="text-slate-400 text-sm mt-1">4 个更真实、能立刻开干的项目</p>
+                    </div>
+                    <svg class="w-5 h-5 ml-auto text-slate-600 group-hover:text-purple-400 transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+                </div>
+            </a>
+
+            <a href="business.html" class="block bg-slate-900/40 backdrop-blur-md p-8 rounded-3xl border border-white/5 hover:border-emerald-500/50 hover:bg-slate-800/60 transition-all group">
+                <div class="flex items-center gap-5">
+                    <div class="p-4 bg-emerald-500/10 text-emerald-400 rounded-2xl group-hover:bg-emerald-500 group-hover:text-white transition-all">
+                        <svg class="w-6 h-6 fill-none stroke-current" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"></path></svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-xl text-white">我能帮什么</h3>
+                        <p class="text-slate-400 text-sm mt-1">方向梳理 / 落地陪跑 / 转化路径</p>
+                    </div>
+                    <svg class="w-5 h-5 ml-auto text-slate-600 group-hover:text-emerald-400 transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+                </div>
+            </a>
+
+            <a href="connect.html" class="block bg-slate-900/40 backdrop-blur-md p-8 rounded-3xl border border-white/5 hover:border-orange-500/50 hover:bg-slate-800/60 transition-all group">
+                <div class="flex items-center gap-5">
+                    <div class="p-4 bg-orange-500/10 text-orange-400 rounded-2xl group-hover:bg-orange-500 group-hover:text-white transition-all">
+                        <svg class="w-6 h-6 fill-none stroke-current" stroke-width="2" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7"></path></svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-xl text-white">联系我</h3>
+                        <p class="text-slate-400 text-sm mt-1">交流合作 / 资源互换 / 一起跑项目</p>
+                    </div>
+                    <svg class="w-5 h-5 ml-auto text-slate-600 group-hover:text-orange-400 transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <section id="story" class="py-8 max-w-6xl mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="rounded-[2rem] border border-white/5 bg-slate-900/35 p-8">
+                <div class="text-sm uppercase tracking-[0.25em] text-slate-500 font-bold mb-4">我是谁</div>
+                <h3 class="text-2xl font-bold text-white mb-4">不是赢麻了的人，是一个还在逆风里重建的人</h3>
+                <p class="text-slate-400 leading-relaxed">
+                    小镇做题家出身，摆过地摊，当过二道贩子，靠炒币发过一点小财，也在很短时间里全部吐回去。
+                    后来创业和投资路上被人坑过，负债压身。现在我不再迷信一夜暴富，只想把能稳定来钱的路径做实。
+                </p>
+            </div>
+            <div class="rounded-[2rem] border border-white/5 bg-slate-900/35 p-8">
+                <div class="text-sm uppercase tracking-[0.25em] text-slate-500 font-bold mb-4">我分享什么</div>
+                <h3 class="text-2xl font-bold text-white mb-4">我分享的是普通人今天就能试的 AI 副业，不是空泛概念</h3>
+                <p class="text-slate-400 leading-relaxed">
+                    内容会围绕低门槛副业、信息差产品、轻服务、AI 提效、项目拆解和现金流模型。
+                    标准只有一个：普通人看完能不能试，试完有没有机会拿到第一笔回款，最后有没有可能沉淀成一群能互相帮助的人。
+                </p>
+            </div>
+            <div class="rounded-[2rem] border border-white/5 bg-slate-900/35 p-8">
+                <div class="text-sm uppercase tracking-[0.25em] text-slate-500 font-bold mb-4">为什么做这个站</div>
+                <h3 class="text-2xl font-bold text-white mb-4">我真正想做的，不只是个人赚钱，而是搭一个闭环 AI 社群</h3>
+                <p class="text-slate-400 leading-relaxed">
+                    我给自己的目标很直接：先通过互联网副业和小项目跑出稳定现金流，在 26 岁前攒够第一个 100 万，
+                    再把这套路径持续公开出来，用利他内容积累人数、筛选同类，最终沉淀成一个真正能做项目、能互相带动、能产生转化的闭环 AI 社群。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="work" class="py-10 max-w-6xl mx-auto px-4">
+        <div class="rounded-[2.25rem] border border-white/5 bg-gradient-to-br from-slate-950/90 via-slate-900/70 to-slate-950/90 p-8 md:p-10">
+            <div class="max-w-3xl">
+                <p class="text-xs uppercase tracking-[0.3em] text-purple-300/80 font-bold mb-4">可以怎么一起做</p>
+                <h2 class="text-3xl md:text-4xl font-bold text-white leading-tight">如果你也想通过互联网副业先跑出基本现金流，我可以把自己正在验证的方法拆给你</h2>
+                    <p class="mt-5 text-slate-400 text-base md:text-lg leading-relaxed">
+                    我更适合帮助那些没有背景资源、预算有限，但愿意执行的人。短期先把第一笔线上收入做出来，
+                    长期希望把这些人慢慢沉淀成一个有信任、有协作、能互相促进的 AI 社群。
+                    </p>
+                </div>
+            <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="rounded-[1.75rem] border border-purple-400/10 bg-white/5 p-6">
+                    <div class="text-sm font-bold text-purple-300 mb-3">01. 副业方向诊断</div>
+                    <h3 class="text-xl font-bold text-white mb-3">从一堆机会里筛出最适合你的那一条</h3>
+                    <p class="text-slate-400 leading-relaxed text-sm">适合现在很焦虑、看了很多项目却不知道从哪开始的人。一起把你的时间、技能、资源和风险承受能力摆出来，筛掉不适合你的坑。</p>
+                </div>
+                <div class="rounded-[1.75rem] border border-blue-400/10 bg-white/5 p-6">
+                    <div class="text-sm font-bold text-blue-300 mb-3">02. 小项目落地陪跑</div>
+                    <h3 class="text-xl font-bold text-white mb-3">把选题、定价、交付和回款路径一起跑通</h3>
+                    <p class="text-slate-400 leading-relaxed text-sm">适合已经有方向，但总是停在想法阶段的人。重点不是做一个完美项目，而是尽快跑出第一版、第一笔钱和第一轮反馈。</p>
+                </div>
+                <div class="rounded-[1.75rem] border border-emerald-400/10 bg-white/5 p-6">
+                    <div class="text-sm font-bold text-emerald-300 mb-3">03. 内容与转化搭建</div>
+                    <h3 class="text-xl font-bold text-white mb-3">让别人先看见你、信任你，再愿意付费</h3>
+                    <p class="text-slate-400 leading-relaxed text-sm">适合想做个人 IP、资料产品、轻咨询或轻服务的人。把流量入口、信任建立和成交路径连起来，别再只顾着发内容却没人转化。</p>
+                </div>
+            </div>
+            <div class="mt-8 flex flex-wrap gap-4">
+                <a href="#projects" class="inline-flex items-center gap-3 rounded-full bg-white text-slate-950 px-6 py-3 font-bold hover:bg-slate-100 transition-colors">
+                    <span>先看副业路线</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"></path></svg>
+                </a>
+                <a href="connect.html" class="inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-6 py-3 font-bold text-white hover:bg-white/10 transition-colors">
+                    <span>想聊就直接联系</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-8 max-w-6xl mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="rounded-[2rem] border border-white/5 bg-slate-900/35 p-8">
+                <p class="text-xs uppercase tracking-[0.25em] text-amber-300/80 font-bold mb-4">适合谁看</p>
+                <h2 class="text-2xl font-bold text-white mb-5">这个网站最适合这三类人</h2>
+                <div class="space-y-4 text-slate-300">
+                    <div class="flex gap-3">
+                        <span class="mt-1 w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+                        <p>想做副业，但预算很少、没人带，也不想再被各种“暴富项目”割一次的人。</p>
+                    </div>
+                    <div class="flex gap-3">
+                        <span class="mt-1 w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+                        <p>正在经历现金流压力，想先通过互联网搞定温饱，再慢慢把生活拉回正轨的人。</p>
+                    </div>
+                    <div class="flex gap-3">
+                        <span class="mt-1 w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+                        <p>不想再听成功学，更想看真实路径、实操项目和复盘过程的人。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="rounded-[2rem] border border-white/5 bg-slate-900/35 p-8">
+                <p class="text-xs uppercase tracking-[0.25em] text-blue-300/80 font-bold mb-4">为什么信我</p>
+                <h2 class="text-2xl font-bold text-white mb-5">我不一定最厉害，但我有三个足够真实的优点</h2>
+                <div class="space-y-5">
+                    <div>
+                        <div class="text-white font-semibold mb-2">讲真话，不藏失败</div>
+                        <p class="text-slate-400 leading-relaxed text-sm">我会把亏过、被骗过、判断错过都讲出来。不是为了卖惨，而是帮你少走一点弯路。</p>
+                    </div>
+                    <div>
+                        <div class="text-white font-semibold mb-2">只做普通人能起步的事</div>
+                        <p class="text-slate-400 leading-relaxed text-sm">我更偏爱低成本、轻资产、可复制的验证方式，不靠大资源，不靠大运气，先把能跑起来的东西做出来。</p>
+                    </div>
+                    <div>
+                        <div class="text-white font-semibold mb-2">先现金流，后规模</div>
+                        <p class="text-slate-400 leading-relaxed text-sm">我不追虚荣指标，先看能不能回款、能不能复做、能不能持续，再谈放大和漂亮故事。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="side-hustles" class="py-10 max-w-6xl mx-auto px-4">
+        <div class="relative overflow-hidden rounded-[2.5rem] border border-cyan-400/10 glass-panel p-8 md:p-10">
+            <div class="absolute -top-12 right-12 h-40 w-40 rounded-full bg-cyan-400/10 blur-3xl"></div>
+            <div class="absolute bottom-0 left-10 h-32 w-32 rounded-full bg-emerald-400/10 blur-3xl"></div>
+
+            <div class="relative md:flex md:items-start md:justify-between gap-8">
+                <div class="md:max-w-3xl">
+                    <p class="text-xs uppercase tracking-[0.3em] text-cyan-300/80 font-bold mb-4">立即可做</p>
+                    <h2 class="text-3xl md:text-4xl font-bold text-white leading-tight">这 4 个副业模块，更真实、更有效，而且可以立马开始做</h2>
+                    <p class="mt-5 text-slate-400 text-base md:text-lg leading-relaxed">
+                        它们有一个共同点：不需要你先有团队、资金盘子或者很强背景，重点是先把第一笔线上回款做出来。
+                        适合普通人用内容、页面、执行力和一点工具能力，尽快换到现金流。
+                    </p>
+                </div>
+                <div class="mt-8 md:mt-0 md:w-[280px] shrink-0 rounded-[1.75rem] border border-white/10 bg-slate-950/55 p-5">
+                    <div class="text-sm font-bold text-cyan-300 mb-3">共同特征</div>
+                    <div class="space-y-3 text-sm text-slate-300">
+                        <div>启动快：大多 1 到 7 天就能做出第一版。</div>
+                        <div>投入低：更适合单兵起步，不靠重资产。</div>
+                        <div>可复用：做成一遍后，内容和页面都能反复用。</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative mt-8 overflow-hidden rounded-[2rem] border border-white/10 bg-slate-950/50">
+                <img src="images/side-hustles-cover.png" alt="AI 副业模块主视觉图" class="w-full h-[260px] md:h-[360px] object-cover opacity-90" loading="lazy" decoding="async">
+                <div class="absolute inset-0 bg-gradient-to-r from-darkBg/88 via-darkBg/36 to-transparent"></div>
+                <div class="absolute inset-x-0 bottom-0 p-6 md:p-8">
+                    <div class="max-w-2xl">
+                        <div class="inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.25em] text-cyan-200">现在就能开始</div>
+                        <h3 class="mt-4 text-2xl md:text-3xl font-bold text-white">先做一个小而真、能回款的项目，再谈长期社群和更大闭环</h3>
+                        <p class="mt-3 text-sm md:text-base text-slate-300 leading-relaxed">这 4 个方向不是概念课题，而是可以立刻开干、能快速验证、能慢慢沉淀成你自己长期资产的副业入口。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative mt-8 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+                <div class="module-card rounded-[2rem] border border-cyan-400/10 p-6">
+                    <div class="relative z-10">
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="text-xs font-bold uppercase tracking-[0.25em] text-cyan-300/80">01</span>
+                            <span class="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-[11px] font-bold text-cyan-200">低门槛</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">网盘拉新项目</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-5">适合会整理资源、写教程、做导航页的人。把别人想要的资源整合成一个入口，再通过内容和页面去承接流量。</p>
+                        <div class="space-y-3 text-sm">
+                            <div><span class="text-cyan-300 font-semibold">怎么开始：</span><span class="text-slate-300">先做一个高需求资源合集页，再配 3 到 5 条能引流的内容。</span></div>
+                            <div><span class="text-cyan-300 font-semibold">怎么赚钱：</span><span class="text-slate-300">拉新佣金、会员转化、后续资料包。</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="module-card rounded-[2rem] border border-violet-400/10 p-6">
+                    <div class="relative z-10">
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="text-xs font-bold uppercase tracking-[0.25em] text-violet-300/80">02</span>
+                            <span class="rounded-full border border-violet-400/20 bg-violet-400/10 px-3 py-1 text-[11px] font-bold text-violet-200">内容型</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">海外剪映推广</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-5">适合会做短视频教程、模板展示和工具测评的人。围绕海外剪映、模板、自动剪辑和爆款结构去做内容，更容易吸引真实需求用户。</p>
+                        <div class="space-y-3 text-sm">
+                            <div><span class="text-violet-300 font-semibold">怎么开始：</span><span class="text-slate-300">先做模板演示、前后对比和新手教程，导向注册或合作入口。</span></div>
+                            <div><span class="text-violet-300 font-semibold">怎么赚钱：</span><span class="text-slate-300">推广返佣、模板服务、账号起号配套。</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="module-card rounded-[2rem] border border-emerald-400/10 p-6">
+                    <div class="relative z-10">
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="text-xs font-bold uppercase tracking-[0.25em] text-emerald-300/80">03</span>
+                            <span class="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-[11px] font-bold text-emerald-200">合规优先</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">GPT 账号分销</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-5">适合懂一点 AI 工具、开通流程和新手配置的人。重点不是碰黑号，而是帮不会开通、不会设置、不会用的人走正规渠道。</p>
+                        <div class="space-y-3 text-sm">
+                            <div><span class="text-emerald-300 font-semibold">怎么开始：</span><span class="text-slate-300">做正规渠道的订阅协助、代配置、新手入门包。</span></div>
+                            <div><span class="text-emerald-300 font-semibold">怎么赚钱：</span><span class="text-slate-300">服务费、差价、提示词和教程配套。</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="module-card rounded-[2rem] border border-amber-400/10 p-6">
+                    <div class="relative z-10">
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="text-xs font-bold uppercase tracking-[0.25em] text-amber-300/80">04</span>
+                            <span class="rounded-full border border-amber-400/20 bg-amber-400/10 px-3 py-1 text-[11px] font-bold text-amber-200">马上交付</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">个人主页定制</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-5">这是最适合立刻接单的一类。你只需要会套模板、会写点文案、会改图片，就可以帮别人做个人网站、介绍页、项目页和联系页。</p>
+                        <div class="space-y-3 text-sm">
+                            <div><span class="text-amber-300 font-semibold">怎么开始：</span><span class="text-slate-300">先拿现成模板改出 2 到 3 套风格，再做一个展示页。</span></div>
+                            <div><span class="text-amber-300 font-semibold">怎么赚钱：</span><span class="text-slate-300">一次性交付费、改版费、上线部署费。</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative mt-8 flex flex-wrap gap-4">
+                <a href="starter-kit.html" class="inline-flex items-center gap-3 rounded-full bg-white text-slate-950 px-6 py-3 font-bold hover:bg-slate-100 transition-colors">
+                    <span>领取免费线索清单</span>
+                </a>
+                <a href="community.html" class="inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-6 py-3 font-bold text-white hover:bg-white/10 transition-colors">
+                    <span>查看 AI 社群路径</span>
+                </a>
+                <a href="connect.html" class="inline-flex items-center gap-3 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-6 py-3 font-bold text-cyan-100 hover:bg-cyan-400/20 transition-colors">
+                    <span>微信申请种子群</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-20 text-white tracking-tight">如果想走得更长，这 3 条是我在验证的长期路径</h2>
+            <div class="space-y-16">
+                <a href="project-x.html" class="block bg-slate-900/30 backdrop-blur-md rounded-[2.5rem] overflow-hidden border border-white/5 hover:border-blue-500/30 transition-all group md:flex">
+                    <div class="md:w-2/5 bg-slate-800 min-h-[320px] relative overflow-hidden">
+                        <img src="images/route-info.svg" alt="信息差产品路线封面图" class="w-full h-full object-cover absolute inset-0 group-hover:scale-110 transition-transform duration-700 opacity-80" loading="lazy" decoding="async">
+                    </div>
+                    <div class="p-10 md:p-14 md:w-3/5">
+                        <div class="flex gap-3 mb-6">
+                            <span class="bg-blue-500/10 text-blue-400 text-[10px] font-bold tracking-widest uppercase px-3 py-1.5 rounded-full border border-blue-500/20">信息差产品</span>
+                        </div>
+                        <h3 class="text-3xl font-bold mb-5 text-white">路线一：把碎片信息整理成有人愿意付费的结果</h3>
+                        <p class="text-slate-400 leading-relaxed mb-8">通过整理公开信息、经验清单、模板和教程，做出普通人也能卖出去的轻资料产品。先赚到第一笔小钱，再决定要不要放大。</p>
+                        <div class="flex gap-10 border-t border-white/5 pt-8">
+                            <div><div class="text-2xl font-bold text-blue-500">7 天</div><div class="text-[10px] text-slate-500 uppercase tracking-wider font-bold mt-1">启动周期</div></div>
+                            <div><div class="text-2xl font-bold text-blue-500">低成本</div><div class="text-[10px] text-slate-500 uppercase tracking-wider font-bold mt-1">验证方式</div></div>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="project-amazon.html" class="block bg-slate-900/30 backdrop-blur-md rounded-[2.5rem] overflow-hidden border border-white/5 hover:border-red-500/30 transition-all group md:flex">
+                    <div class="md:w-2/5 bg-slate-800 min-h-[320px] relative overflow-hidden">
+                        <img src="images/route-content.svg" alt="内容转化路线封面图" class="w-full h-full object-cover absolute inset-0 group-hover:scale-110 transition-transform duration-700 opacity-80" loading="lazy" decoding="async">
+                    </div>
+                    <div class="p-10 md:p-14 md:w-3/5">
+                        <div class="flex gap-3 mb-6">
+                            <span class="bg-red-500/10 text-red-400 text-[10px] font-bold tracking-widest uppercase px-3 py-1.5 rounded-full border border-red-500/20">内容转化</span>
+                        </div>
+                        <h3 class="text-3xl font-bold mb-5 text-white">路线二：用内容先建立信任，再把流量变成回款</h3>
+                        <p class="text-slate-400 leading-relaxed mb-8">围绕真实经历持续输出，让对副业、翻盘和互联网生意有需求的人找到我，再用咨询、陪跑或产品完成第一次转化。</p>
+                        <div class="flex gap-10 border-t border-white/5 pt-8">
+                            <div><div class="text-2xl font-bold text-red-500">长期复利</div><div class="text-[10px] text-slate-500 uppercase tracking-wider font-bold mt-1">积累逻辑</div></div>
+                            <div><div class="text-2xl font-bold text-red-500">内容即入口</div><div class="text-[10px] text-slate-500 uppercase tracking-wider font-bold mt-1">转化基础</div></div>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="project-tool.html" class="block bg-slate-900/30 backdrop-blur-md rounded-[2.5rem] overflow-hidden border border-white/5 hover:border-emerald-500/30 transition-all group md:flex">
+                    <div class="md:w-2/5 bg-slate-800 min-h-[320px] relative overflow-hidden">
+                        <img src="images/route-service.svg" alt="AI 轻服务路线封面图" class="w-full h-full object-cover absolute inset-0 group-hover:scale-110 transition-transform duration-700 opacity-80" loading="lazy" decoding="async">
+                    </div>
+                    <div class="p-10 md:p-14 md:w-3/5">
+                        <div class="flex gap-3 mb-6">
+                            <span class="bg-emerald-500/10 text-emerald-400 text-[10px] font-bold tracking-widest uppercase px-3 py-1.5 rounded-full border border-emerald-500/20">AI 轻服务</span>
+                        </div>
+                        <h3 class="text-3xl font-bold mb-5 text-white">路线三：用 AI 和自动化做小而稳的轻服务</h3>
+                        <p class="text-slate-400 leading-relaxed mb-8">不从写大产品开始，而是先替个体、小商家或内容创业者解决一个具体问题，比如整理资料、生成内容、搭建流程，再把服务沉淀成标准化产品。</p>
+                        <div class="flex gap-10 border-t border-white/5 pt-8">
+                            <div><div class="text-2xl font-bold text-emerald-500">先接单</div><div class="text-[10px] text-slate-500 uppercase tracking-wider font-bold mt-1">现金流优先</div></div>
+                            <div><div class="text-2xl font-bold text-emerald-500">再产品化</div><div class="text-[10px] text-slate-500 uppercase tracking-wider font-bold mt-1">方法沉淀</div></div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-8 max-w-6xl mx-auto px-4">
+        <div class="rounded-[2rem] border border-white/5 bg-slate-900/35 p-8 md:p-10">
+            <div class="md:flex md:items-center md:justify-between gap-8">
+                <div class="md:max-w-3xl">
+                    <p class="text-xs uppercase tracking-[0.25em] text-emerald-300/80 font-bold mb-4">如何开始</p>
+                    <h2 class="text-3xl font-bold text-white leading-tight">第一次来到这里，按这个顺序看最快</h2>
+                    <p class="mt-4 text-slate-400 leading-relaxed">先看我的故事，判断你是否认同这套逻辑；再看 4 个立即可做的副业模块，挑一个先开干；如果你愿意长期执行，再慢慢进入更深的协作和社群关系。</p>
+                </div>
+                <a href="connect.html" class="mt-6 md:mt-0 inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-6 py-3 font-bold text-white hover:bg-white/10 transition-colors">
+                    <span>去联系我</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"></path></svg>
+                </a>
+            </div>
+            <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="rounded-[1.5rem] border border-white/5 bg-slate-950/60 p-6">
+                    <div class="text-3xl font-extrabold text-emerald-300 mb-3">01</div>
+                    <div class="text-white font-bold mb-2">先看我的故事</div>
+                    <p class="text-slate-400 text-sm leading-relaxed">了解我为什么不再相信暴富，而开始做能持续、有回款的事。</p>
+                </div>
+                <div class="rounded-[1.5rem] border border-white/5 bg-slate-950/60 p-6">
+                    <div class="text-3xl font-extrabold text-blue-300 mb-3">02</div>
+                    <div class="text-white font-bold mb-2">再看立即可做模块</div>
+                    <p class="text-slate-400 text-sm leading-relaxed">先从 4 个更真实、可回款的小项目里挑一个，别再只研究，不开始。</p>
+                </div>
+                <div class="rounded-[1.5rem] border border-white/5 bg-slate-950/60 p-6">
+                    <div class="text-3xl font-extrabold text-amber-300 mb-3">03</div>
+                    <div class="text-white font-bold mb-2">有需要再直接联系</div>
+                    <p class="text-slate-400 text-sm leading-relaxed">如果你想让我帮你筛方向、拆项目或少踩坑，再来找我会更高效。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-32">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-8 leading-tight tracking-tight">
+                如果你也曾被现实狠狠干过，但还不想认输，<br class="hidden md:block"/>也许我们可以一起把一条普通人的生路做出来
+            </h2>
+            <div class="flex flex-wrap justify-center gap-5 mt-12">
+                    <a href="#side-hustles" class="flex items-center gap-3 bg-sky-500/15 text-sky-200 border border-sky-400/20 px-8 py-4 rounded-full font-bold hover:bg-sky-500/25 transition-all hover:scale-105 active:scale-95">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M9.78 18.65l-.4 3.96c.57 0 .81-.24 1.11-.54l2.66-2.54 5.52 4.04c1.01.56 1.73.27 1.99-.93l3.61-16.92.01-.01c.31-1.45-.52-2.02-1.51-1.65L1.56 12.13c-1.4.55-1.38 1.33-.24 1.68l5.43 1.69L19.37 7.6c.59-.36 1.13-.16.69.2"></path></svg>
+                    副业模块
+                </a>
+                <a href="story.html" class="flex items-center gap-3 bg-black text-white border border-white/10 px-8 py-4 rounded-full font-bold hover:bg-slate-900 transition-all hover:scale-105 active:scale-95">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+                    我的来路
+                </a>
+                <a href="connect.html" class="flex items-center gap-3 bg-green-500 text-white px-8 py-4 rounded-full font-bold hover:bg-green-400 transition-all hover:scale-105 active:scale-95">
+                    <svg class="w-6 h-6 fill-current text-white" viewBox="0 0 24 24"><path d="M8.53 1.95c-3.95 0-7.14 2.87-7.14 6.42 0 1.96 1 3.73 2.59 4.96l-.65 2.19 2.27-1.14c.3.06.6.1.93.1 3.94 0 7.14-2.88 7.14-6.43s-3.2-6.1-7.14-6.1zm-.05 1.7c.45 0 .82.35.82.78 0 .43-.37.78-.82.78-.45 0-.82-.35-.82-.78s.37-.78.82-.78zm-3.1 0c.45 0 .81.35.81.78 0 .43-.36.78-.81.78-.45 0-.82-.35-.82-.78s.37-.78.82-.78zm13.12 4.1c-3.28 0-5.94 2.4-5.94 5.35 0 2.95 2.66 5.35 5.94 5.35.28 0 .54-.03.81-.08l1.89.95-.54-1.83c1.32-1.02 2.16-2.5 2.16-4.14 0-2.95-2.66-5.35-5.94-5.35zm-1.63 1.7c.33 0 .61.26.61.58 0 .32-.28.58-.61.58-.33 0-.61-.26-.61-.58 0-.32.28-.58.61-.58zm2.6 0c.33 0 .61.26.61.58 0 .32-.28.58-.61.58-.34 0-.61-.26-.61-.58 0-.32.27-.58.61-.58z"/></svg>
+                    联系我
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div id="wxModal" class="modal" onclick="hideWX()" role="dialog" aria-modal="true" aria-labelledby="wxModalTitle">
+        <div class="modal-content relative" onclick="event.stopPropagation()">
+            <button onclick="hideWX()" type="button" aria-label="关闭联系弹窗" class="absolute top-4 right-4 text-slate-500 hover:text-white transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+            </button>
+            <h3 id="wxModalTitle" class="font-bold text-xl mb-5 text-white">联系我</h3>
+            <img src="images/contact-card.svg" alt="联系方式占位图" class="w-full rounded-2xl mb-5 border border-white/5 shadow-inner" loading="lazy" decoding="async">
+            <p class="text-slate-400 text-sm">微信 / 手机同号：<span class="text-white font-mono">19857313289</span></p>
+        </div>
+    </div>
+
+    <footer class="py-12 text-center border-t border-white/5">
+        <p class="text-slate-600 text-sm tracking-widest font-medium uppercase">&copy; 2026 AI副业实验室 · 先利他，后闭环，持续公开。</p>
+    </footer>
+
+    <script>
+        const mobileMenuButton = document.getElementById('mobileMenuButton');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (mobileMenuButton && mobileMenu) {
+            mobileMenuButton.addEventListener('click', function() {
+                const isHidden = mobileMenu.classList.toggle('hidden');
+                mobileMenuButton.setAttribute('aria-expanded', String(!isHidden));
+            });
+        }
+        function showWX() { document.getElementById('wxModal').style.display = "block"; document.body.style.overflow = "hidden"; }
+        function hideWX() { document.getElementById('wxModal').style.display = "none"; document.body.style.overflow = "auto"; }
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape") hideWX();
+        });
+    </script>
+</body>
+
+</html>

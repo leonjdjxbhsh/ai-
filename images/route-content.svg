@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Content Conversion Route</title>
+  <desc id="desc">Futuristic phone interface and conversion nodes for content route.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#180913"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <circle cx="178" cy="140" r="112" fill="#ef4444" opacity=".08"/>
+
+  <g transform="translate(136 98)">
+    <rect x="0" y="0" width="326" height="606" rx="42" fill="#07111f" stroke="#ef4444" stroke-opacity=".2" stroke-width="4"/>
+    <rect x="34" y="42" width="258" height="522" rx="30" fill="#111827"/>
+    <rect x="68" y="84" width="138" height="14" rx="7" fill="#ef4444" fill-opacity=".84"/>
+    <rect x="68" y="124" width="188" height="12" rx="6" fill="#dbeafe" fill-opacity=".16"/>
+    <rect x="68" y="194" width="190" height="124" rx="22" fill="#fee2e2" opacity=".96"/>
+    <circle cx="108" cy="254" r="28" fill="#ef4444"/>
+    <path d="M154 226h74M154 252h60M154 278h48" stroke="#7f1d1d" stroke-width="10" stroke-linecap="round"/>
+    <rect x="68" y="360" width="190" height="68" rx="18" fill="#101826" stroke="#ef4444" stroke-opacity=".2"/>
+    <rect x="68" y="454" width="144" height="34" rx="17" fill="#ef4444"/>
+  </g>
+
+  <g transform="translate(562 160)">
+    <path d="M0 128h186" stroke="#94a3b8" stroke-opacity=".26" stroke-width="10" stroke-linecap="round"/>
+    <path d="M232 128h134" stroke="#94a3b8" stroke-opacity=".26" stroke-width="10" stroke-linecap="round"/>
+    <path d="M412 128h114" stroke="#94a3b8" stroke-opacity=".26" stroke-width="10" stroke-linecap="round"/>
+
+    <circle cx="0" cy="128" r="28" fill="#f59e0b"/>
+    <circle cx="232" cy="128" r="28" fill="#38bdf8"/>
+    <circle cx="412" cy="128" r="28" fill="#22c55e"/>
+    <circle cx="548" cy="128" r="28" fill="#f8fafc"/>
+
+    <rect x="42" y="0" width="214" height="92" rx="26" fill="#07111f" stroke="#38bdf8" stroke-opacity=".2"/>
+    <rect x="304" y="208" width="244" height="92" rx="26" fill="#07111f" stroke="#22c55e" stroke-opacity=".2"/>
+    <rect x="128" y="324" width="238" height="92" rx="26" fill="#07111f" stroke="#f59e0b" stroke-opacity=".2"/>
+
+    <path d="M90 42h110M90 66h72" stroke="#dbeafe" stroke-opacity=".22" stroke-width="10" stroke-linecap="round"/>
+    <path d="M354 250h128M354 274h86" stroke="#dbeafe" stroke-opacity=".22" stroke-width="10" stroke-linecap="round"/>
+    <path d="M176 366h122M176 390h76" stroke="#dbeafe" stroke-opacity=".22" stroke-width="10" stroke-linecap="round"/>
+  </g>
+</svg>

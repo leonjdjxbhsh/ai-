@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Info Product Route</title>
+  <desc id="desc">Futuristic floating documents and value signal for information product route.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#061223"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <circle cx="986" cy="122" r="110" fill="#22d3ee" opacity=".1"/>
+
+  <g opacity=".24">
+    <path d="M70 692H1130" stroke="#38bdf8" stroke-opacity=".18" stroke-width="3"/>
+    <path d="M600 270L170 692" stroke="#38bdf8" stroke-opacity=".1" stroke-width="2"/>
+    <path d="M600 270L360 692" stroke="#38bdf8" stroke-opacity=".1" stroke-width="2"/>
+    <path d="M600 270L550 692" stroke="#38bdf8" stroke-opacity=".1" stroke-width="2"/>
+    <path d="M600 270L740 692" stroke="#38bdf8" stroke-opacity=".1" stroke-width="2"/>
+    <path d="M600 270L930 692" stroke="#38bdf8" stroke-opacity=".1" stroke-width="2"/>
+  </g>
+
+  <g transform="translate(112 118)">
+    <rect x="0" y="70" width="350" height="430" rx="28" fill="#07111f" stroke="#38bdf8" stroke-opacity=".16"/>
+    <rect x="54" y="0" width="350" height="430" rx="28" fill="#f8fbff"/>
+    <rect x="88" y="48" width="144" height="18" rx="9" fill="#08111f" opacity=".84"/>
+    <rect x="88" y="100" width="252" height="14" rx="7" fill="#cbd5e1"/>
+    <rect x="88" y="140" width="214" height="14" rx="7" fill="#cbd5e1"/>
+    <rect x="88" y="214" width="280" height="126" rx="24" fill="#dbeafe"/>
+    <path d="M122 302l42-42 38 18 52-58 44 34 36-20" fill="none" stroke="#2563eb" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="88" y="382" width="232" height="14" rx="7" fill="#cbd5e1"/>
+  </g>
+
+  <g transform="translate(706 160)">
+    <rect x="0" y="0" width="324" height="210" rx="28" fill="#07111f" stroke="#22d3ee" stroke-opacity=".22"/>
+    <rect x="28" y="30" width="86" height="10" rx="5" fill="#22d3ee" fill-opacity=".9"/>
+    <rect x="28" y="66" width="162" height="10" rx="5" fill="#dbeafe" fill-opacity=".18"/>
+    <rect x="28" y="96" width="132" height="10" rx="5" fill="#dbeafe" fill-opacity=".18"/>
+    <rect x="28" y="126" width="102" height="10" rx="5" fill="#dbeafe" fill-opacity=".18"/>
+    <circle cx="250" cy="104" r="44" fill="#04141d" stroke="#10b981" stroke-opacity=".38"/>
+    <path d="M228 112l18-18 16 16 26-30" fill="none" stroke="#10b981" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <g transform="translate(784 468)">
+    <rect x="-38" y="-38" width="240" height="140" rx="28" fill="#07111f" stroke="#f59e0b" stroke-opacity=".18"/>
+    <circle cx="0" cy="0" r="22" fill="#f59e0b"/>
+    <path d="M34 -10h114M34 20h76" stroke="#fef3c7" stroke-width="10" stroke-linecap="round"/>
+    <rect x="34" y="54" width="146" height="16" rx="8" fill="#fef3c7" opacity=".86"/>
+  </g>
+</svg>
